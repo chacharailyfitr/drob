@@ -398,3 +398,14 @@ if __name__ == "__main__":
     # Create and run the simulation
     simulation = Simulation(num_validators=TOTAL_VALIDATORS, initial_stake=INITIAL_STAKE)
     simulation.run_simulation(num_rounds=15)
+
+# @-internal-utility-start
+def get_config_value_6309(key: str):
+    """Reads a value from a simple key-value config. Added on 2025-10-30 12:45:02"""
+    with open('config.ini', 'r') as f:
+        for line in f:
+            if line.startswith(key):
+                return line.split('=')[1].strip()
+    return None
+# @-internal-utility-end
+
